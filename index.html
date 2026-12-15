@@ -19,14 +19,14 @@
       --text: #f1efea;
       --muted: #a09c95;
       --border: #2a2a2e;
-      --accent: #fb923c;
-      --accent-soft: #2a1a10;
+      --accent: #c084fc;
+      --accent-soft: #24163a;
       --tag: #222226;
       --code-bg: #111113;
       --code-text: #e4e1db;
       --code-str: #86efac;
       --code-num: #c4b5fd;
-      --grad: linear-gradient(90deg, #7c3aed, #db2777 55%, #fb923c);
+      --grad: linear-gradient(90deg, #6d28d9, #a21caf 55%, #db2777);
       --display: "Anton", "Impact", "Arial Narrow", sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -59,7 +59,7 @@
       --h1: min(calc((100vw - 48px) / 6.8), 196px);
       background:
         radial-gradient(60% 55% at 50% 38%, rgba(124,58,237,.22), transparent 70%),
-        radial-gradient(40% 40% at 50% 60%, rgba(251,146,60,.10), transparent 70%);
+        radial-gradient(40% 40% at 50% 60%, rgba(192,132,252,.10), transparent 70%);
     }
     .hero .hello { font-family: "JetBrains Mono", monospace; color: var(--muted); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; }
     .hero h1 {
@@ -115,6 +115,16 @@
 
     .hero br.m { display: none; }
     @media (max-width: 760px) { .hero br.m { display: inline; } }
+    .codigo-fondo {
+      position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+      font-family: "JetBrains Mono", monospace; font-size: 12px; line-height: 1;
+      color: #c084fc; opacity: .09;
+      -webkit-mask-image: linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent);
+      mask-image: linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent);
+    }
+    .codigo-fondo span { position: absolute; white-space: pre; animation: sube linear infinite; }
+    @keyframes sube { from { transform: translateY(110vh); } to { transform: translateY(-20vh); } }
+    @media (prefers-reduced-motion: reduce) { .codigo-fondo span { animation: none; top: var(--y); } }
     .marquee { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; padding: 18px 0; }
     .marquee .track { display: flex; gap: 48px; width: max-content; animation: desliza 40s linear infinite; }
     .marquee span { font-family: var(--display); text-transform: uppercase; font-size: 26px; color: #57565c; white-space: nowrap; }
@@ -280,6 +290,7 @@
   </style>
 </head>
 <body>
+  <div class="codigo-fondo" aria-hidden="true"></div>
   <nav>
     <div class="wrap">
       <a class="logo" href="#">angelavivach</a>
@@ -748,6 +759,29 @@ ENGINE = InnoDB;</code></pre>
     </div>
   </footer>
   <script>
+    // Fondo: fragmentos de código sueltos que suben despacio (solo decorativo)
+    (() => {
+      const lineas = [
+        'const fichar = async (tipo) => {', "app.get('/api/health', ok);", 'SELECT * FROM fichajes;',
+        'df.groupby("dept").sales.sum()', 'git commit -m "mejoras"', 'export default Portfolio;',
+        'for (const p of proyectos) {', 'return res.json({ ok: true });', 'kmeans = KMeans(n_clusters=5)',
+        '@GetMapping("/usuarios")', 'npm run dev', 'if (!token) return 401;', 'ngOnInit(): void {',
+        'print("Hola, mundo")', '<header class="hero">', 'CREATE TABLE usuarios (', 'await db.query(sql);',
+        'docker compose up -d', 'model.fit(X_train, y_train)', '}'
+      ];
+      const caja = document.querySelector('.codigo-fondo');
+      const n = innerWidth < 760 ? 10 : 22;
+      for (let i = 0; i < n; i++) {
+        const el = document.createElement('span');
+        el.textContent = lineas[i % lineas.length];
+        el.style.left = (Math.random() * 92) + '%';
+        el.style.setProperty('--y', (Math.random() * 100) + 'vh');
+        el.style.animationDuration = (38 + Math.random() * 40) + 's';
+        el.style.animationDelay = (-Math.random() * 78) + 's';
+        el.style.fontSize = (11 + Math.random() * 3).toFixed(1) + 'px';
+        caja.appendChild(el);
+      }
+    })();
     // Avatar interactivo: sigue al cursor (o al dedo), saluda al pulsarlo y se balancea solo si no hay interacción
     (() => {
       const hero = document.querySelector('.hero'), av = hero.querySelector('.float'), bubble = av.querySelector('.bocadillo');
