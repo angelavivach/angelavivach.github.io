@@ -10,37 +10,24 @@
   <link rel="apple-touch-icon" href="img/icon.png">
   <meta property="og:image" content="https://angelavivach.github.io/img/avatar.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #faf9f7;
-      --surface: #ffffff;
-      --text: #1c1b1a;
-      --muted: #6b6862;
-      --border: #e7e4df;
-      --accent: #c2410c;
-      --accent-soft: #fff1e8;
-      --tag: #f2f0ec;
-      --code-bg: #f6f4f0;
-      --code-text: #2b2a28;
-      --code-str: #15803d;
-      --code-num: #7c3aed;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #141413;
-        --surface: #1d1c1b;
-        --text: #eeece8;
-        --muted: #a19d95;
-        --border: #2e2c2a;
-        --accent: #fb923c;
-        --accent-soft: #2a1a10;
-        --tag: #262422;
-        --code-bg: #161514;
-        --code-text: #e4e1db;
-        --code-str: #86efac;
-        --code-num: #c4b5fd;
-      }
+      color-scheme: dark;
+      --bg: #0d0d0f;
+      --surface: #17171a;
+      --text: #f1efea;
+      --muted: #a09c95;
+      --border: #2a2a2e;
+      --accent: #fb923c;
+      --accent-soft: #2a1a10;
+      --tag: #222226;
+      --code-bg: #111113;
+      --code-text: #e4e1db;
+      --code-str: #86efac;
+      --code-num: #c4b5fd;
+      --grad: linear-gradient(90deg, #7c3aed, #db2777 55%, #fb923c);
+      --display: "Anton", "Impact", "Arial Narrow", sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -63,14 +50,52 @@
     nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
     nav .logo { font-family: "JetBrains Mono", monospace; font-weight: 500; text-decoration: none; }
     nav ul { display: flex; gap: 24px; list-style: none; }
-    nav ul a { text-decoration: none; color: var(--muted); font-size: 14px; }
+    nav ul { gap: clamp(20px, 6vw, 72px); }
+    nav ul a { text-decoration: none; color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; }
     nav ul a:hover { color: var(--text); }
 
-    .hero { padding: 96px 0 72px; }
-    .hero .hello { font-family: "JetBrains Mono", monospace; color: var(--accent); font-size: 14px; margin-bottom: 16px; }
-    .hero h1 { font-size: clamp(36px, 7vw, 60px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; }
-    .hero h1 span { color: var(--muted); }
-    .hero p { max-width: 580px; margin-top: 24px; font-size: 18px; color: var(--muted); }
+    .hero {
+      position: relative; overflow: hidden; padding: 56px 0 64px; text-align: center;
+      --h1: min(calc((100vw - 48px) / 6.8), 196px);
+      background:
+        radial-gradient(60% 55% at 50% 38%, rgba(124,58,237,.22), transparent 70%),
+        radial-gradient(40% 40% at 50% 60%, rgba(251,146,60,.10), transparent 70%);
+    }
+    .hero .hello { font-family: "JetBrains Mono", monospace; color: var(--muted); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; }
+    .hero h1 {
+      font-family: var(--display); font-weight: 400; text-transform: uppercase;
+      font-size: var(--h1); line-height: .9; letter-spacing: -.005em; white-space: nowrap;
+      margin-top: 18px;
+      background: linear-gradient(180deg, #fafafa 20%, #8b8b92 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero .stage { position: relative; height: clamp(150px, 21vw, 300px); margin-top: calc(var(--h1) * -.38); }
+    .hero .avatar {
+      position: absolute; left: 50%; top: 0; translate: -50% 0;
+      width: clamp(190px, 27vw, 380px); height: auto; aspect-ratio: 1; border-radius: 50%;
+      border: 0; margin: 0;
+      box-shadow: 0 30px 80px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.08), 0 0 90px rgba(124,58,237,.25);
+      animation: flota 6s ease-in-out infinite;
+    }
+    @keyframes flota { 50% { transform: translateY(-10px); } }
+    @media (prefers-reduced-motion: reduce) { .hero .avatar, .marquee .track { animation: none; } }
+    .hero .bottom {
+      position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
+      margin-top: clamp(40px, 9vw, 120px); text-align: left;
+    }
+    .hero .tagline { max-width: 340px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; line-height: 1.55; color: var(--text); }
+    .hero .tagline span { color: var(--muted); font-weight: 500; }
+    .hero .bottom .cta { margin-top: 0; justify-content: flex-end; }
+    .btn.grad { background: var(--grad); border: 0; color: #fff; border-radius: 99px; padding: 12px 24px; font-weight: 600; text-transform: uppercase; font-size: 13px; letter-spacing: .08em; box-shadow: 0 8px 30px rgba(219,39,119,.35); }
+    .btn.ghost { background: transparent; border-radius: 99px; }
+
+    .hero br.m { display: none; }
+    @media (max-width: 760px) { .hero br.m { display: inline; } }
+    .marquee { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; padding: 18px 0; }
+    .marquee .track { display: flex; gap: 48px; width: max-content; animation: desliza 40s linear infinite; }
+    .marquee span { font-family: var(--display); text-transform: uppercase; font-size: 26px; color: #57565c; white-space: nowrap; }
+    .marquee span::after { content: "✦"; margin-left: 48px; font-size: 14px; color: var(--accent); vertical-align: middle; }
+    @keyframes desliza { to { transform: translateX(-50%); } }
     .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
     .btn {
       display: inline-flex; align-items: center; gap: 8px;
@@ -82,10 +107,12 @@
     .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
     .btn svg { width: 18px; height: 18px; }
 
-    section { padding: 56px 0; border-top: 1px solid var(--border); }
+    section { padding: 72px 0; border-top: 1px solid var(--border); }
     h2 {
-      font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 500;
-      text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 28px;
+      font-family: var(--display); font-size: clamp(40px, 7vw, 72px); font-weight: 400; line-height: 1;
+      text-transform: uppercase; letter-spacing: 0; margin-bottom: 32px;
+      background: linear-gradient(180deg, #fafafa 30%, #7d7d84 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
 
     .featured {
@@ -171,7 +198,6 @@
     .skill { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
     .skill h3 { font-size: 15px; margin-bottom: 12px; }
 
-    .avatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--border), 0 8px 24px rgba(0,0,0,.12); margin-bottom: 24px; display: block; }
     .jde-intro { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: start; margin-bottom: 24px; }
     .jde-intro p { color: var(--muted); font-size: 17px; }
     .jde-intro p + p { margin-top: 14px; }
@@ -214,7 +240,12 @@
     @media (max-width: 760px) {
       nav ul { gap: 16px; }
       nav ul li:nth-child(n+3) { display: none; }
-      .hero { padding: 64px 0 48px; }
+      .hero { padding: 40px 0 48px; }
+      .hero { --h1: 23vw; }
+      .hero .stage { height: 200px; margin-top: calc(var(--h1) * -.3); }
+      .hero .avatar { width: 220px; }
+      .hero .bottom { flex-direction: column; align-items: flex-start; margin-top: 36px; }
+      .hero .bottom .cta { justify-content: flex-start; }
       .job { grid-template-columns: 1fr; gap: 10px; }
       .jde-intro, .grid.three, .curio { grid-template-columns: 1fr; }
       .jde { padding: 20px; }
@@ -238,24 +269,30 @@
 
   <header class="hero">
     <div class="wrap">
-      <img class="avatar" src="img/avatar.jpg" alt="Ilustración de Angela programando en su escritorio" width="112" height="112">
-      <p class="hello">// hola, soy</p>
-      <h1>Angela Vivanco.<br><span>Construyo aplicaciones web y herramientas útiles.</span></h1>
-      <p>Técnica de Análisis y Desarrollo de Software en Incarlopsa, titulada en DAM y con un máster en Data Science &amp; AI. Me gusta crear cosas que resuelven problemas reales: desde aplicaciones empresariales full-stack hasta scripts que automatizan tareas del día a día.</p>
-      <div class="cta">
-        <a class="btn primary" href="#proyectos">Ver proyectos</a>
-        <a class="btn" href="https://github.com/angelavivach" target="_blank" rel="noopener">
+      <p class="hello">Portfolio · 2026</p>
+    </div>
+    <h1>Hola, soy <br class="m">Angela</h1>
+    <div class="stage">
+      <img class="avatar" src="img/avatar.jpg" alt="Ilustración de Angela programando en su escritorio" width="512" height="512">
+    </div>
+    <div class="wrap">
+      <div class="bottom">
+        <p class="tagline">Desarrolladora full-stack y de datos.<br><span>Técnica de Análisis y Desarrollo de Software en Incarlopsa, titulada en DAM y con un máster en Data Science &amp; AI.</span></p>
+        <div class="cta">
+          <a class="btn ghost" href="https://github.com/angelavivach" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5Z"/></svg>
           GitHub
         </a>
-        <a class="btn" href="https://www.linkedin.com/in/angela-vivanco" target="_blank" rel="noopener">
+          <a class="btn ghost" href="https://www.linkedin.com/in/angela-vivanco" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
           LinkedIn
         </a>
-        <a class="btn" href="mailto:avivach04@gmail.com">Contacto</a>
+          <a class="btn grad" href="mailto:avivach04@gmail.com">Contacta conmigo</a>
+        </div>
       </div>
     </div>
   </header>
+  <div class="marquee" aria-hidden="true"><div class="track"><span>Angular</span><span>Node.js</span><span>Spring Boot</span><span>Python</span><span>Machine Learning</span><span>SQL</span><span>JD Edwards</span><span>Swift</span><span>Three.js</span><span>Pandas</span><span>Docker</span><span>Render</span><span>Angular</span><span>Node.js</span><span>Spring Boot</span><span>Python</span><span>Machine Learning</span><span>SQL</span><span>JD Edwards</span><span>Swift</span><span>Three.js</span><span>Pandas</span><span>Docker</span><span>Render</span></div></div>
 
   <main>
     <section id="experiencia">
