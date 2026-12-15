@@ -157,6 +157,7 @@
     }
     .grid > *, .card, .snippet { min-width: 0; }
     .card .shot { width: 100%; border-radius: 10px; border: 1px solid var(--border); margin: 4px 0 14px; background: #fff; }
+    .card .shot.phone { width: 62%; align-self: center; border-radius: 18px; border: 1px solid var(--border); }
     .card .shot.narrow { width: 70%; align-self: center; }
     .card .points { list-style: none; font-size: 14px; color: var(--muted); display: grid; gap: 6px; margin: -4px 0 18px; }
     .card .points li { padding-left: 16px; position: relative; }
@@ -369,12 +370,14 @@
               <li>Ayudante en Swift con EventKit para leer y modificar el Calendario de macOS, incluidos los eventos que se repiten</li>
               <li>Seguro por diseño: todo es de solo lectura y no cambia nada del calendario sin tu «sí» por voz</li>
               <li>Interfaz 3D propia con Three.js: una esfera de puntos que reacciona a la voz y cambia de color al escuchar, pensar o hablar</li>
+              <li><strong>Versión para Windows</strong> que se conecta directamente al calendario de iCloud y controla la casa con <strong>Home Assistant</strong>: luces, enchufes y escenas por voz o desde un panel por habitaciones</li>
             </ul>
             <div class="tags" style="margin-top:18px">
-              <span>TypeScript</span><span>React</span><span>Three.js</span><span>Node.js</span><span>Claude Agent SDK</span><span>Swift</span><span>ElevenLabs</span>
+              <span>TypeScript</span><span>React</span><span>Three.js</span><span>Node.js</span><span>Claude Agent SDK</span><span>Swift</span><span>ElevenLabs</span><span>Home Assistant</span>
             </div>
             <div class="links">
-              <a href="https://github.com/angelavivach/AsistenteIA" target="_blank" rel="noopener">Código ↗</a>
+              <a href="https://github.com/angelavivach/AsistenteIA" target="_blank" rel="noopener">Código (Mac) ↗</a>
+              <a href="https://github.com/angelavivach/odin_wind" target="_blank" rel="noopener">Código (Windows) ↗</a>
             </div>
             <p class="credit">Basado en <a href="https://github.com/adewaskar/jarvis" target="_blank" rel="noopener">J.A.R.V.I.S.</a> de adewaskar (MIT), adaptado al español y rediseñado.</p>
           </div>
@@ -410,6 +413,104 @@
             </ul>
             <div class="tags"><span>Python</span><span>pandas</span><span>NumPy</span><span>seaborn</span><span>Jupyter</span></div>
             <div class="links"><a href="https://github.com/angelavivach/dataIA" target="_blank" rel="noopener">Código ↗</a></div>
+          </article>
+
+          <article class="card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="m9 14 2 2 4-4"/></svg></div>
+            <h3>Linkd · Agente de búsqueda de empleo</h3>
+            <p>Busca ofertas en LinkedIn, las evalúa con Claude a partir de mi CV, mi perfil y este portfolio, y me ayuda a enviar las candidaturas paso a paso.</p>
+            <figure class="snippet">
+              <figcaption><span>src/claude.mjs</span><span>evaluación con salida estructurada</span></figcaption>
+              <pre data-lang="js"><code>export function evaluarOferta(perfil, oferta) {
+  return pedirJSON(
+    perfil,
+    `${describirOferta(oferta)}
+
+Evalúa de 0 a 10 la probabilidad realista de que la candidata pase el primer filtro…`,
+    {
+      type: &#x27;object&#x27;,
+      properties: {
+        puntuacion: { type: &#x27;integer&#x27; },
+        relacionada: { type: &#x27;boolean&#x27; },
+        probabilidad: { type: &#x27;string&#x27;, enum: [&#x27;alta&#x27;, &#x27;media&#x27;, &#x27;baja&#x27;] },
+        aFavor: { ...lista, description: &#x27;Requisitos que la candidata cumple&#x27; },
+        enContra: { ...lista, description: &#x27;Requisitos que no cumple o que no constan en su perfil&#x27; },
+        // …</code></pre>
+            </figure>
+            <ul class="points">
+              <li>Claude puntúa cada oferta y extrae modalidad, salario, tecnologías, qué cumplo y qué me falta; al final genera un informe HTML ordenado</li>
+              <li>No se inventa nada: si un formulario pide un dato que no está en mi perfil, me lo pregunta y lo recuerda para la próxima vez</li>
+              <li>En las webs de las empresas actúa un agente con herramientas limitadas a ese navegador; las contraseñas van al Llavero de macOS y Claude nunca las ve</li>
+              <li>Pide confirmación antes de enviar cada candidatura y avisa por Telegram del resumen</li>
+            </ul>
+            <div class="tags"><span>Node.js</span><span>Claude Agent SDK</span><span>Playwright</span><span>Zod</span><span>Telegram</span></div>
+            <div class="links"><a href="https://github.com/angelavivach/Linkd" target="_blank" rel="noopener">Código ↗</a></div>
+          </article>
+
+          <article class="card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg></div>
+            <h3>Ofertas · Cazador de chollos</h3>
+            <p>Robot que cada mañana busca en Vinted y Wallapop los productos que me interesan por debajo de un precio máximo y me envía las mejores ofertas por Telegram.</p>
+            <figure class="snippet">
+              <figcaption><span>watch_offers.py</span><span>puntuar y descartar anuncios</span></figcaption>
+              <pre data-lang="py"><code>def review_description(text, red_flags):
+    &quot;&quot;&quot;Devuelve las palabras de alerta que aparecen en el texto.&quot;&quot;&quot;
+    lowered = text.lower()
+    return [flag for flag in red_flags if flag.lower() in lowered]
+
+
+def score(item, max_price):
+    &quot;&quot;&quot;Mejor oferta: más descuento respecto al precio máximo y sin palabras de alerta.&quot;&quot;&quot;
+    discount = 1 - parse_price(item[&quot;price&quot;]) / max_price
+    return discount - 1 if item[&quot;flags&quot;] else discount
+
+
+def best_offers(items, products, limit):
+    &quot;&quot;&quot;Las `limit` mejores ofertas nuevas de cada producto.&quot;&quot;&quot;
+    max_price = {p[&quot;name&quot;]: p[&quot;max_price&quot;] for p in products}
+    best = []
+    for product in products:
+        new = [i for i in items if i[&quot;new&quot;] and i[&quot;product&quot;] == product[&quot;name&quot;]]
+        ranked = sorted(new, key=lambda i: score(i, max_price[i[&quot;product&quot;]]), reverse=True)
+        best.extend(ranked[:limit])
+    return best</code></pre>
+            </figure>
+            <ul class="points">
+              <li>Navegador automatizado con Playwright, porque las APIs de las webs rechazan las peticiones directas</li>
+              <li>Lee la descripción de cada anuncio y penaliza los que dicen «roto», «para piezas», «bloqueado»…</li>
+              <li>Saca ideas de búsqueda de mis tableros de Pinterest y descarta accesorios como fundas o cables</li>
+              <li>Se ejecuta solo cada día a las 10:00 con <code>launchd</code> y recuerda los anuncios ya vistos</li>
+            </ul>
+            <div class="tags"><span>Python</span><span>Playwright</span><span>Telegram API</span><span>launchd</span></div>
+            <div class="links"><a href="https://github.com/angelavivach/ofertas" target="_blank" rel="noopener">Código ↗</a></div>
+          </article>
+
+          <article class="card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></div>
+            <h3>Búsqueda del tesoro</h3>
+            <p>Gincana para el móvil por Toledo, con pistas, misiones secundarias y fotos de cada prueba. Empieza con una carta lacrada que hay que abrir.</p>
+            <img class="shot phone" src="img/busqueda-tesoro.jpg" alt="Pantalla inicial de la búsqueda del tesoro: un sobre con sello de lacre y el texto Tienes un mensaje" loading="lazy">
+            <ul class="points">
+              <li>Comprueba por GPS que estás en el sitio antes de dar la siguiente pista</li>
+              <li>Las fotos de las pruebas pasan por un servidor Node que las guarda en Google Drive con Apps Script</li>
+              <li>Servidor con origen permitido, token en variables de entorno y límite de tamaño de las fotos</li>
+            </ul>
+            <div class="tags"><span>JavaScript</span><span>Node.js</span><span>Geolocalización</span><span>Apps Script</span><span>Render</span></div>
+            <div class="links"><a href="https://busqtesoro.onrender.com" target="_blank" rel="noopener">Ver web ↗</a><a href="https://github.com/angelavivach/busqTesoro" target="_blank" rel="noopener">Código ↗</a></div>
+          </article>
+
+          <article class="card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></div>
+            <h3>Reto 30 días</h3>
+            <p>Reto de fotografía para grupos: cada día hay una propuesta común, cada persona sube su foto y el resto la puntúa con estrellas.</p>
+            <img class="shot phone" src="img/reto-fotos.jpg" alt="Pantalla de acceso del Reto 30 días con diseño oscuro y halo rosa" loading="lazy">
+            <ul class="points">
+              <li>Cuentas de usuario con nombres únicos sin distinguir mayúsculas ni tildes</li>
+              <li>Votos con estrellas, comentarios y ranking en su propia pantalla</li>
+              <li>Las fotos se guardan en Google Drive a través de Apps Script, sin base de datos propia</li>
+            </ul>
+            <div class="tags"><span>JavaScript</span><span>Node.js</span><span>Apps Script</span><span>Google Drive</span><span>Render</span></div>
+            <div class="links"><a href="https://challagefotos.onrender.com" target="_blank" rel="noopener">Ver web ↗</a><a href="https://github.com/angelavivach/challageFotos" target="_blank" rel="noopener">Código ↗</a></div>
           </article>
 
           <article class="card">
