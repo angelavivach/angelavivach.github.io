@@ -218,6 +218,10 @@
     }
     .grid > *, .card, .snippet { min-width: 0; }
     .card .shot { width: 100%; border-radius: 10px; border: 1px solid var(--border); margin: 4px 0 14px; background: #fff; }
+    .card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr 1fr; gap: 32px; align-items: center; }
+    .card.wide .wide-text { display: flex; flex-direction: column; gap: 14px; }
+    .card.wide .shot.phone { width: 70%; justify-self: center; }
+    @media (max-width: 760px) { .card.wide { grid-template-columns: 1fr; } }
     .card .shot.phone { width: 62%; align-self: center; border-radius: 18px; border: 1px solid var(--border); }
     .card .shot.narrow { width: 70%; align-self: center; }
     .card .points { list-style: none; font-size: 14px; color: var(--muted); display: grid; gap: 6px; margin: -4px 0 18px; }
@@ -491,25 +495,11 @@
             <div class="links"><a href="https://github.com/angelavivach/dataIA" target="_blank" rel="noopener">Código ↗</a></div>
           </article>
 
-          <article class="card">
-            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></div>
-            <h3>Búsqueda del tesoro</h3>
-            <p>Gincana para el móvil por Toledo, con pistas, misiones secundarias y fotos de cada prueba. Empieza con una carta lacrada que hay que abrir.</p>
-            <img class="shot phone" src="img/busqueda-tesoro.jpg" alt="Pantalla inicial de la búsqueda del tesoro: un sobre con sello de lacre y el texto Tienes un mensaje" loading="lazy">
-            <ul class="points">
-              <li>Comprueba por GPS que estás en el sitio antes de dar la siguiente pista</li>
-              <li>Las fotos de las pruebas pasan por un servidor Node que las guarda en Google Drive con Apps Script</li>
-              <li>Servidor con origen permitido, token en variables de entorno y límite de tamaño de las fotos</li>
-            </ul>
-            <div class="tags"><span>JavaScript</span><span>Node.js</span><span>Geolocalización</span><span>Apps Script</span><span>Render</span></div>
-            <div class="links"><a href="https://busqtesoro.onrender.com" target="_blank" rel="noopener">Ver web ↗</a><a href="https://github.com/angelavivach/busqTesoro" target="_blank" rel="noopener">Código ↗</a></div>
-          </article>
-
-          <article class="card">
+          <article class="card wide">
+            <div class="wide-text">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></div>
             <h3>Reto 30 días</h3>
             <p>Reto de fotografía para grupos: cada día hay una propuesta común, cada persona sube su foto y el resto la puntúa con estrellas.</p>
-            <img class="shot phone" src="img/reto-fotos.jpg" alt="Pantalla de acceso del Reto 30 días con diseño oscuro y halo rosa" loading="lazy">
             <ul class="points">
               <li>Cuentas de usuario con nombres únicos sin distinguir mayúsculas ni tildes</li>
               <li>Votos con estrellas, comentarios y ranking en su propia pantalla</li>
@@ -517,6 +507,8 @@
             </ul>
             <div class="tags"><span>JavaScript</span><span>Node.js</span><span>Apps Script</span><span>Google Drive</span><span>Render</span></div>
             <div class="links"><a href="https://challagefotos.onrender.com" target="_blank" rel="noopener">Ver web ↗</a><a href="https://github.com/angelavivach/challageFotos" target="_blank" rel="noopener">Código ↗</a></div>
+            </div>
+            <img class="shot phone" src="img/reto-fotos.jpg" alt="Pantalla de acceso del Reto 30 días con diseño oscuro y halo rosa" loading="lazy">
           </article>
 
           <article class="card">
@@ -545,6 +537,40 @@
             </ul>
             <div class="tags"><span>Python</span><span>Flask</span><span>Gmail API</span><span>OAuth</span></div>
             <div class="links"><a href="https://limpieza-pye0.onrender.com" target="_blank" rel="noopener">Ver web ↗</a><a href="https://github.com/angelavivach/Limpieza" target="_blank" rel="noopener">Código ↗</a></div>
+          </article>
+
+          <article class="card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+            <h3>Mini-proyectos en Python</h3>
+            <p>Colección de programas de consola: Sudoku, Ahorcado, Piedra-Papel-Tijera, calculadora y generador de contraseñas.</p>
+            <figure class="terminal" aria-label="Partida real del juego del ahorcado en la terminal">
+              <div class="t-bar"><i></i><i></i><i></i><span>Hangman.py — terminal</span></div>
+              <pre><span class="t-cmd">$ python3 Hangman.py</span>
+¡Bienvenido al juego de Ahorcado!
+
+Palabra actual:  _ _ _ _ _ _
+Intentos restantes: 6
+Adivina una letra: <span class="t-in">e</span>
+<span class="t-bad">Lo siento, la letra &#x27;e&#x27; no está en la palabra.</span>
+
+Palabra actual:  _ _ _ _ _ _
+Intentos restantes: 5
+Adivina una letra: <span class="t-in">p</span>
+<span class="t-ok">¡Correcto! La letra &#x27;p&#x27; está en la palabra.</span>
+<span class="t-dim">…</span>
+Palabra actual:  p y t h o _
+Intentos restantes: 4
+Adivina una letra: <span class="t-in">n</span>
+<span class="t-ok">¡Correcto! La letra &#x27;n&#x27; está en la palabra.</span>
+<span class="t-win">¡Felicidades! Has adivinado la palabra: python</span></pre>
+            </figure>
+            <ul class="points">
+              <li>Sudoku resuelto con backtracking recursivo</li>
+              <li>Generador de contraseñas con <code>random</code> y <code>string</code></li>
+              <li>Juegos de consola: Ahorcado y Piedra-Papel-Tijera, y una calculadora</li>
+            </ul>
+            <div class="tags"><span>Python</span></div>
+            <div class="links"><a href="https://github.com/angelavivach/python" target="_blank" rel="noopener">Código ↗</a></div>
           </article>
 
           <article class="card">
@@ -603,40 +629,6 @@ const totalGastos = monthEntries.filter(e=&gt;e.type===&#x27;gasto&#x27;)
           </article>
 
           <article class="card">
-            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-            <h3>Mini-proyectos en Python</h3>
-            <p>Colección de programas de consola: Sudoku, Ahorcado, Piedra-Papel-Tijera, calculadora y generador de contraseñas.</p>
-            <figure class="terminal" aria-label="Partida real del juego del ahorcado en la terminal">
-              <div class="t-bar"><i></i><i></i><i></i><span>Hangman.py — terminal</span></div>
-              <pre><span class="t-cmd">$ python3 Hangman.py</span>
-¡Bienvenido al juego de Ahorcado!
-
-Palabra actual:  _ _ _ _ _ _
-Intentos restantes: 6
-Adivina una letra: <span class="t-in">e</span>
-<span class="t-bad">Lo siento, la letra &#x27;e&#x27; no está en la palabra.</span>
-
-Palabra actual:  _ _ _ _ _ _
-Intentos restantes: 5
-Adivina una letra: <span class="t-in">p</span>
-<span class="t-ok">¡Correcto! La letra &#x27;p&#x27; está en la palabra.</span>
-<span class="t-dim">…</span>
-Palabra actual:  p y t h o _
-Intentos restantes: 4
-Adivina una letra: <span class="t-in">n</span>
-<span class="t-ok">¡Correcto! La letra &#x27;n&#x27; está en la palabra.</span>
-<span class="t-win">¡Felicidades! Has adivinado la palabra: python</span></pre>
-            </figure>
-            <ul class="points">
-              <li>Sudoku resuelto con backtracking recursivo</li>
-              <li>Generador de contraseñas con <code>random</code> y <code>string</code></li>
-              <li>Juegos de consola: Ahorcado y Piedra-Papel-Tijera, y una calculadora</li>
-            </ul>
-            <div class="tags"><span>Python</span></div>
-            <div class="links"><a href="https://github.com/angelavivach/python" target="_blank" rel="noopener">Código ↗</a></div>
-          </article>
-
-          <article class="card">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
             <h3>DAM · 2.º curso</h3>
             <p>Prácticas de acceso a datos, desarrollo de interfaces, programación de procesos y servicios y programación multimedia.</p>
@@ -681,6 +673,7 @@ ENGINE = InnoDB;</code></pre>
             <div class="tags"><span>SQL</span><span>C</span><span>HTML/XML</span></div>
             <div class="links"><a href="https://github.com/angelavivach/23-24" target="_blank" rel="noopener">Código ↗</a></div>
           </article>
+
         </div>
       </div>
     </section>
